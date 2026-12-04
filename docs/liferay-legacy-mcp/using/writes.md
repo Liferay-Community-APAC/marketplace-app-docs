@@ -32,7 +32,20 @@ For example, Claude Code asked for a draft article shows what it would create, a
 
 ![Claude Code showing the preview of a draft article, Q4 Webinar, with its summary and body, saying nothing has been created yet, and asking whether to create it.](../assets/images/claude-code-write-preview.png){: .screenshot }
 
-Over HTTPS, nobody may be watching the assistant, so it can't confirm its own changes there. With approval links (1.5.0 and later for signed-in people), the preview comes with a link instead: the person who asked approves it on a page of the server, signed in to Liferay, and the change is made as them. See [Step 4](../installing/http.html#step-4-let-signed-in-people-make-changes-optional).
+## Yes or No in the Chat
+
+From 1.5.0, when the AI assistant can ask the person itself, the server asks them **Yes or No in the assistant's own window**, with the preview, and makes the change only on Yes. Only the person's answer comes back, so the AI can't approve a change for them, even by sending a confirmation. On No, or if the question is closed, nothing changes. The question lasts 10 minutes.
+
+This needs an AI assistant that supports MCP *elicitation* (form questions). It's used:
+
+- On the person's own computer (stdio), with any MCP protocol version.
+- Over HTTPS, with assistants on the MCP 2026-07-28 protocol: for people signed in with Liferay, when the sign-in application has write scopes ([Step 3](../installing/http.html#step-3-let-people-sign-in-with-liferay-optional)), and for `write` API keys with writes on. The change is made as the signed-in person, with their own Liferay permissions.
+
+Assistants that can't ask keep the preview and confirmation above, or an approval link.
+
+## Approval Links
+
+Over HTTPS, nobody may be watching the assistant, so it can't confirm its own changes there. With approval links (1.5.0 and later for signed-in people), the preview comes with a link instead: the person who asked approves it on a page of the server, signed in to Liferay, and the change is made as them. They're for assistants that can't ask Yes or No, people whose sign-in is read-only, and AI Hub users. See [Step 4](../installing/http.html#step-4-let-signed-in-people-make-changes-optional).
 
 A confirmation works once, and only for that exact change. If the item was edited in the meantime, or the server restarted, it no longer works, and the assistant asks for a fresh preview.
 
@@ -42,7 +55,7 @@ A confirmed article change publishes it, unless the site has a review workflow f
 
 ## The Audit Log
 
-Every write attempt, whether refused, previewed, run, or failed, is added to the server's audit log, `/data/logs/audit.jsonl` in the container, with who asked and what was sent.
+Every write attempt, whether refused, previewed, asked in the chat, declined, run, or failed, is added to the server's audit log, `/data/logs/audit.jsonl` in the container, with who asked and what was sent.
 
 ## Related Information
 

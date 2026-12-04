@@ -34,14 +34,14 @@ The service user is one shared Liferay account: whatever it may do, everyone usi
 
 | Who | Liferay sees | Changes |
 | --- | --- | --- |
-| People signed in with Liferay, over HTTPS | **The person**, with their own permissions | By approval link, made as them (1.5.0 and later) |
+| People signed in with Liferay, over HTTPS | **The person**, with their own permissions | Yes or No in the chat, or by approval link, made as them (1.5.0 and later) |
 | AI Hub users | The service user, for reads | By approval link, made as them |
 | Services with API keys | The service user | Off, unless you turn them on for a job you trust |
-| One person, on their computer (stdio) | The service user | Previewed, then confirmed in the chat |
+| One person, on their computer (stdio) | The service user, or **the person** if they sign in with Liferay (1.5.0 and later) | Previewed, then confirmed in the chat |
 
 - **For people, prefer signing in over HTTPS.** Liferay then applies each person's permissions, and nobody can do more through the server than in Liferay itself.
 - **Keep the service user narrow:** only the sites and roles that everyone using it may have. With approval links, its connection can also be read-only (1.5.0 and later): approved changes are made with the approver's own Liferay sign-in, never through it.
-- **On Liferay DXP 2026.Q3 and later,** consider Liferay's own MCP server, at `/o/mcp`, which acts as each user without a service user. On 2026.Q1 and 2026.Q2 it's a beta behind a feature flag. This server is for the releases before it.
+- **On Liferay DXP 2026.Q3 and later,** also consider Liferay's own MCP server, at `/o/mcp`, which acts as each user without a service user. On 2026.Q1 and 2026.Q2 it's a beta behind a feature flag. This server supports 2026.Q3 and 2026.Q4 from 1.5.0, for the same tools and safeguards on every release you run.
 
 ## Try It
 
