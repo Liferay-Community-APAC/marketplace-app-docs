@@ -2,13 +2,13 @@
 title: Liferay Legacy MCP
 nav_order: 1
 footer_note: Liferay Legacy MCP is available under Liferay's dual license, LGPL-2.1-or-later or the Liferay DXP EULA. Copyright &copy; 2026 Liferay, Inc. A Liferay Community APAC app for experimental use, not supported by Liferay, and not meant for production.
-description: Liferay Legacy MCP connects AI assistants to Liferay DXP 7.4 U1–U92 and 2024.Q1 to 2026.Q2, releases with no MCP server of their own or only Liferay's beta.
+description: Liferay Legacy MCP connects AI assistants to Liferay DXP 7.4 U1–U92 and 2024.Q1 to 2026.Q4, with the same tools and safeguards on every release.
 ---
 
 # Liferay Legacy MCP
 {: .no_toc }
 
-An MCP server for Liferay DXP releases that don't have one: 7.4 U1–U92 and 2024.Q1 to 2025.Q4, and 2026.Q1 and 2026.Q2, where Liferay's own MCP server is a beta behind a feature flag. AI assistants, such as desktop chat apps, IDEs and coding agents like Claude Code, can then find, read and change your Liferay's content in plain language, with Liferay's own permissions, and with a preview a person confirms before anything changes.
+An MCP server for Liferay DXP releases that don't have one: 7.4 U1–U92 and 2024.Q1 to 2025.Q4, and 2026.Q1 and 2026.Q2, where Liferay's own MCP server is a beta behind a feature flag. From 1.5.0, it also supports 2026.Q3 and 2026.Q4. AI assistants, such as desktop chat apps, IDEs and coding agents like Claude Code, can then find, read and change your Liferay's content in plain language, with Liferay's own permissions, and with a preview a person confirms before anything changes.
 
 ![Claude Code asked for the three most recently modified articles in a site, answering with a table of titles and modified dates read from Liferay.](assets/images/claude-code-search.png){: .screenshot }
 
@@ -47,6 +47,8 @@ In the Claude desktop app, the server's tools show under its name, and you choos
 
 | Liferay Legacy MCP | Liferay DXP |
 | --- | --- |
+| 1.5.0 (not yet released) | 2024.Q1 to 2026.Q4, tested on the latest update of each quarter. |
+| 1.5.0 (not yet released) | 7.4 U1–U92: U92 tested, with OAuth 2 or a password; U1 to U91 with a [password connection](reference/compatibility.html#74-update-releases-before-u92) instead of OAuth 2. |
 | 1.4.0 | 2024.Q1 to 2026.Q2, tested on the latest update of each quarter. |
 | 1.4.0 | 7.4 U1–U92: U92 tested, with OAuth 2 or a password; U1 to U91 with a [password connection](reference/compatibility.html#74-update-releases-before-u92) instead of OAuth 2. |
 | 1.2.0 | 2024.Q1 to 2026.Q2, tested on the latest update of each quarter. |

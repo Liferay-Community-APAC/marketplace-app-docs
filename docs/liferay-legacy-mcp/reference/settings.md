@@ -92,6 +92,28 @@ For people who sign in with Liferay over HTTPS.
 | `MCP_SESSION_STORE_FILE` | A file to keep people's sign-ins in, so a restart doesn't sign everyone out. Encrypted with the key in `MCP_SESSION_STORE_KEY_FILE`. Put it on the `/data` volume, readable only by the server. | None: a restart signs everyone out |
 | `MCP_SESSION_STORE_KEY_FILE` | A file holding the key for `MCP_SESSION_STORE_FILE`: 32 random bytes, as base64 or hex. | None |
 
+## Sign-In on a Person's Computer
+
+For the server an AI assistant starts on a person's computer (stdio), calling Liferay as that person (1.5.0 and later). Use it instead of `LIFERAY_ROUTES_CLIENT_EXTENSION` or a password connection: the server refuses both together, and refuses it over HTTPS.
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| `LIFERAY_DESKTOP_SIGN_IN_CLIENT_ID` | The desktop OAuth 2 application's client ID (Native Application, PKCE). | None |
+| `LIFERAY_DESKTOP_SIGN_IN_STORE_FILE` | A file that keeps the sign-in across restarts, readable only by the server's user. | None: sign in each time |
+| `LIFERAY_DESKTOP_SIGN_IN_PORT` | The sign-in callback's port. It must match the application's callback address. | `47821` |
+| `LIFERAY_DESKTOP_SIGN_IN_LISTEN` | The address the callback listens on: `0.0.0.0` in a container, published with `-p 127.0.0.1:47821:47821`. It listens only while a sign-in is waiting. | `127.0.0.1` |
+| `LIFERAY_DESKTOP_SIGN_IN_CLIENT_SECRET_FILE` | Only for a Web Application with a secret, instead of a Native Application. | None |
+
+## Approval Links
+
+For changes asked for over HTTPS, approved by the person on the server's page (1.5.0 and later for people who sign in with Liferay). People whose AI assistant can ask Yes or No in the chat, and whose sign-in has write scopes, are asked there instead.
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| `MCP_HTTP_APPROVALS` | `true`: changes by signed-in people and AI Hub users return a link the person approves. Needs `MCP_WRITE_MODE=confirm`, the approvals application, and sign-in or AI Hub's trusted issuer. | `false` |
+| `LIFERAY_APPROVAL_CLIENT_ID` | The approvals OAuth 2 application's client ID. It must differ from the sign-in application. | None |
+| `LIFERAY_APPROVAL_CLIENT_SECRET_FILE` | A file holding its client secret. | None |
+
 ## Logging
 
 | Setting | Meaning | Default |
